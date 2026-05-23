@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Қайсар! 🎉</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loading-screen">
+  <canvas id="load-canvas"></canvas>
+  <div class="load-content">
+    <div class="load-logo">
+      <span class="glitch" data-text="KAISER">KAISER</span>
+    </div>
+    <div class="load-sub">BIRTHDAY QUEST 2025</div>
+    <div class="load-bar-wrap">
+      <div class="load-bar" id="load-bar"></div>
+    </div>
+    <div class="load-text" id="load-text">ЗАГРУЗКА СИСТЕМЫ...</div>
+  </div>
+  <div class="scanlines"></div>
+  <div class="vhs-noise"></div>
+</div>
+
+<!-- CUSTOM CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- JUMPSCARE OVERLAY -->
+<div id="jumpscare">
+  <div class="js-flash"></div>
+  <div class="js-face">
+    <div class="js-eyes">
+      <div class="js-eye"></div>
+      <div class="js-eye"></div>
+    </div>
+    <div class="js-nose"></div>
+    <div class="js-mouth"></div>
+    <div class="js-teeth">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+  <div class="js-lines"></div>
+</div>
+
+<!-- ACHIEVEMENT POPUP -->
+<div id="achievement">
+  <div class="ach-icon" id="ach-icon">🏆</div>
+  <div class="ach-info">
+    <div class="ach-label">ДОСТИЖЕНИЕ!</div>
+    <div class="ach-name" id="ach-name">...</div>
+  </div>
+</div>
+
+<!-- SCREEN SHAKE COVER -->
+<div id="shake-cover"></div>
+
+<!-- ========= MAIN ========= -->
+<div id="app">
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+
+  <!-- Parallax layers -->
+  <div class="para-layer" id="para-stars" data-speed="0.05"></div>
+  <div class="para-layer" id="para-city-far" data-speed="0.15"></div>
+  <div class="para-layer" id="para-city-near" data-speed="0.3"></div>
+  <div class="para-layer" id="para-park" data-speed="0.5"></div>
+  <div class="para-layer" id="para-fog" data-speed="0.7"></div>
+
+  <!-- Neon signs -->
+  <div class="neon-signs">
+    <div class="nsign s1">BMX</div>
+    <div class="nsign s2">EXTREME</div>
+    <div class="nsign s3">11</div>
+    <div class="nsign s4">KAISER</div>
+  </div>
+
+  <!-- Animated BMX rider -->
+  <div class="bmx-hero-rider" id="hero-rider">
+    <div class="bmx-trail"></div>
+    <svg class="bmx-svg" viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
+      <!-- Wheels -->
+      <circle cx="25" cy="60" r="18" stroke="#00f5ff" stroke-width="2.5" fill="none"/>
+      <circle cx="25" cy="60" r="4" fill="#00f5ff"/>
+      <circle cx="90" cy="60" r="18" stroke="#00f5ff" stroke-width="2.5" fill="none"/>
+      <circle cx="90" cy="60" r="4" fill="#00f5ff"/>
+      <!-- Frame -->
+      <line x1="25" y1="60" x2="55" y2="30" stroke="#bf00ff" stroke-width="2.5"/>
+      <line x1="55" y1="30" x2="90" y2="60" stroke="#bf00ff" stroke-width="2.5"/>
+      <line x1="55" y1="30" x2="50" y2="10" stroke="#bf00ff" stroke-width="2"/>
+      <line x1="40" y1="60" x2="55" y2="30" stroke="#bf00ff" stroke-width="2"/>
+      <!-- Handlebars -->
+      <line x1="50" y1="10" x2="60" y2="12" stroke="#00f5ff" stroke-width="2"/>
+      <line x1="50" y1="10" x2="42" y2="12" stroke="#00f5ff" stroke-width="2"/>
+      <!-- Rider -->
+      <circle cx="52" cy="4" r="6" fill="#00f5ff"/>
+      <rect x="46" y="8" width="12" height="14" rx="2" fill="#bf00ff"/>
+      <line x1="46" y1="16" x2="38" y2="22" stroke="#00f5ff" stroke-width="2"/>
+      <line x1="58" y1="16" x2="62" y2="10" stroke="#00f5ff" stroke-width="2"/>
+    </svg>
+  </div>
+
+  <!-- Hero content -->
+  <div class="hero-content">
+    <div class="hero-badge">🎮 BIRTHDAY QUEST 2025 🎮</div>
+    <h1 class="hero-title">
+      <span class="glitch ht-line1" data-text="С ДНЁМ РОЖДЕНИЯ,">С ДНЁМ РОЖДЕНИЯ,</span>
+      <span class="hero-name neon-text">ҚАЙСАР!</span>
+    </h1>
+    <p class="hero-sub">
+      <span class="arrow-anim">▶</span>
+      Сегодня твой уровень повышается до
+      <span class="level-num">11</span>!
+      <span class="arrow-anim">◀</span>
+    </p>
+    <div class="hero-stats">
+      <div class="hstat"><span class="hstat-v">11</span><span class="hstat-l">YEARS</span></div>
+      <div class="hstat-div"></div>
+      <div class="hstat"><span class="hstat-v">∞</span><span class="hstat-l">POWER</span></div>
+      <div class="hstat-div"></div>
+      <div class="hstat"><span class="hstat-v">MAX</span><span class="hstat-l">LEGEND</span></div>
+    </div>
+    <button class="start-btn" id="start-btn">
+      <span class="sbtn-glow"></span>
+      <span class="sbtn-text">▶ НАЧАТЬ ПРИКЛЮЧЕНИЕ ◀</span>
+    </button>
+  </div>
+
+  <div class="scanlines"></div>
+  <div class="vhs-noise active"></div>
+  <div class="screen-flicker"></div>
+</section>
+
+<!-- ===== HUB ===== -->
+<section id="hub" class="hidden">
+  <canvas id="hub-canvas"></canvas>
+  <div class="hub-header">
+    <h2 class="glitch hub-title" data-text="ВЫБЕРИ ПУТЬ">ВЫБЕРИ ПУТЬ</h2>
+    <p class="hub-sub">Исследуй мир Қайсара</p>
+  </div>
+  <div class="hub-grid">
+    <div class="hub-card hc-bmx" data-go="bmx">
+      <div class="hc-bg"></div>
+      <div class="hc-icon">🚴</div>
+      <h3>BMX ZONE</h3>
+      <p>Экстремальные трюки</p>
+      <div class="hc-border"></div>
+      <div class="hc-shine"></div>
+    </div>
+    <div class="hub-card hc-fnaf" data-go="fnaf">
+      <div class="hc-bg"></div>
+      <div class="hc-icon">📷</div>
+      <h3>КАМЕРЫ НОЧИ</h3>
+      <p>Выживи до рассвета</p>
+      <div class="hc-border"></div>
+      <div class="hc-shine"></div>
+    </div>
+    <div class="hub-card hc-games" data-go="games">
+      <div class="hc-bg"></div>
+      <div class="hc-icon">🎯</div>
+      <h3>МИНИ-ИГРЫ</h3>
+      <p>5 испытаний ждут тебя</p>
+      <div class="hc-border"></div>
+      <div class="hc-shine"></div>
+    </div>
+    <div class="hub-card hc-final" data-go="final">
+      <div class="hc-bg"></div>
+      <div class="hc-icon">👑</div>
+      <h3>ФИНАЛ</h3>
+      <p>Эпическая сцена</p>
+      <div class="hc-border"></div>
+      <div class="hc-shine"></div>
+    </div>
+  </div>
+  <div class="hub-achievements">
+    <h3 class="ach-header">🏆 ДОСТИЖЕНИЯ</h3>
+    <div class="ach-grid" id="ach-grid"></div>
+  </div>
+  <div class="scanlines"></div>
+</section>
+
+<!-- ===== BMX ===== -->
+<section id="bmx" class="hidden">
+  <div class="sec-header">
+    <button class="back-btn" data-go="hub">◀ НАЗАД</button>
+    <h2 class="neon-text">🚴 BMX EXTREME ZONE 🚴</h2>
+  </div>
+
+  <div class="bmx-park-bg">
+    <div class="graffiti">KAISER IS KING 🔥</div>
+    <div class="ramp ramp1"></div>
+    <div class="ramp ramp2"></div>
+    <div class="park-lamp pl1"><div class="lamp-beam"></div></div>
+    <div class="park-lamp pl2"><div class="lamp-beam"></div></div>
+    <div class="park-lamp pl3"><div class="lamp-beam"></div></div>
+  </div>
+
+  <div class="game-wrap">
+    <div class="game-hud">
+      <div class="ghud-item">SCORE: <span id="bmx-score">0</span></div>
+      <div class="ghud-mid">BMX RUNNER</div>
+      <div class="ghud-item">COMBO: <span id="bmx-combo">x1</span></div>
+    </div>
+    <div class="canvas-wrap">
+      <canvas id="bmx-canvas" width="800" height="300"></canvas>
+      <div class="game-over-msg" id="bmx-gameover">
+        <span class="go-title">GAME OVER</span>
+        <span class="go-score">Score: <b id="bmx-final-score">0</b></span>
+        <button id="bmx-restart">ЗАНОВО</button>
+      </div>
+    </div>
+    <div class="game-controls-bar">
+      <button id="bmx-play-btn" class="play-btn-main">▶ ПОЕХАЛИ!</button>
+      <span class="ctrl-hint">ПРОБЕЛ / ТАП = ПРЫЖОК &nbsp;|&nbsp; ДВОЙНОЙ = ТРЮК</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FNAF ===== -->
+<section id="fnaf" class="hidden">
+  <div class="sec-header">
+    <button class="back-btn" data-go="hub">◀ НАЗАД</button>
+    <h2 class="horror-title">📷 НОЧНАЯ СМЕНА 📷</h2>
+  </div>
+
+  <div class="fnaf-ui">
+    <div class="fnaf-top-bar">
+      <div class="power-display">
+        <span>⚡ ПИТАНИЕ:</span>
+        <div class="power-bar-w"><div class="power-bar-f" id="power-bar"></div></div>
+        <span id="power-pct">100%</span>
+      </div>
+      <div class="night-clock" id="night-clock">12:00 AM</div>
+      <div class="night-label">НОЧЬ 1</div>
+    </div>
+
+    <div class="fnaf-main">
+      <!-- Camera feed -->
+      <div class="cam-feed" id="cam-feed">
+        <div class="cam-label" id="cam-label">CAM 1A — ВХОД</div>
+        <div class="cam-scene" id="cam-scene">
+          <!-- will be generated by JS -->
+        </div>
+        <div class="cam-vhs"></div>
+        <div class="cam-static" id="cam-static"></div>
+        <div class="cam-scanlines"></div>
+      </div>
+
+      <!-- Right panel -->
+      <div class="fnaf-right">
+        <div class="cam-grid">
+          <button class="cam-btn active" data-cam="1A" data-name="ВХОД">CAM 1A</button>
+          <button class="cam-btn" data-cam="2B" data-name="КОРИДОР">CAM 2B</button>
+          <button class="cam-btn" data-cam="3C" data-name="КУХНЯ">CAM 3C</button>
+          <button class="cam-btn" data-cam="4D" data-name="СЦЕНА">CAM 4D</button>
+          <button class="cam-btn" data-cam="5E" data-name="СКЛАД">CAM 5E</button>
+          <button class="cam-btn" data-cam="6F" data-name="ОФИС">CAM 6F</button>
+        </div>
+        <div class="door-panel">
+          <button class="door-btn" id="left-door">
+            ЛЕВО<br><span class="door-status">ОТКРЫТА</span>
+          </button>
+          <button class="flash-btn" id="flash-btn">🔦</button>
+          <button class="door-btn" id="right-door">
+            ПРАВО<br><span class="door-status">ОТКРЫТА</span>
+          </button>
+        </div>
+        <div class="fnaf-msg" id="fnaf-msg">Слежу за камерами...</div>
+      </div>
+    </div>
+
+    <div class="red-alert hidden" id="red-alert">⚠ ТРЕВОГА ⚠</div>
+  </div>
+  <div class="scanlines"></div>
+</section>
+
+<!-- ===== GAMES ===== -->
+<section id="games" class="hidden">
+  <div class="sec-header">
+    <button class="back-btn" data-go="hub">◀ НАЗАД</button>
+    <h2 class="neon-text">🎯 МИНИ-ИГРЫ 🎯</h2>
+  </div>
+
+  <div class="games-list" id="games-list">
+    <div class="mgame-card" data-game="stars">
+      <div class="mgc-icon">⭐</div>
+      <h3>Поймай Звёзды</h3>
+      <p>Кликай по падающим звёздам неона</p>
+      <button class="mgc-play">ИГРАТЬ</button>
+    </div>
+    <div class="mgame-card" data-game="memory">
+      <div class="mgc-icon">🧠</div>
+      <h3>Память Хоррора</h3>
+      <p>Запомни и найди пары карточек</p>
+      <button class="mgc-play">ИГРАТЬ</button>
+    </div>
+    <div class="mgame-card" data-game="reflex">
+      <div class="mgc-icon">⚡</div>
+      <h3>Рефлекс</h3>
+      <p>Нажми точно в центр!</p>
+      <button class="mgc-play">ИГРАТЬ</button>
+    </div>
+    <div class="mgame-card mgc-warning" data-game="findiff">
+      <div class="mgc-icon">👁️</div>
+      <h3>Найди Аниматроника</h3>
+      <p>Смотри внимательно... или нет</p>
+      <button class="mgc-play">ИГРАТЬ</button>
+      <div class="mgc-warn">⚠️</div>
+    </div>
+    <div class="mgame-card" data-game="maze">
+      <div class="mgc-icon">🌀</div>
+      <h3>Глитч-Лабиринт</h3>
+      <p>Найди выход сквозь помехи</p>
+      <button class="mgc-play">ИГРАТЬ</button>
+    </div>
+  </div>
+
+  <!-- Play area -->
+  <div class="play-area hidden" id="play-area">
+    <div class="play-top">
+      <button class="close-game" id="close-game">✕ ВЫЙТИ</button>
+      <span class="play-title" id="play-title">ИГРА</span>
+      <span class="play-score" id="play-score"></span>
+    </div>
+    <canvas id="mgame-canvas" width="640" height="420"></canvas>
+    <div id="mgame-ui"></div>
+  </div>
+</section>
+
+<!-- ===== FINAL ===== -->
+<section id="final" class="hidden">
+  <div class="sec-header">
+    <button class="back-btn" data-go="hub">◀ НАЗАД</button>
+  </div>
+  <canvas id="fw-canvas"></canvas>
+  <canvas id="final-particles"></canvas>
+
+  <div class="final-content">
+    <div class="final-crown floating">👑</div>
+    <h1 class="final-main-title">
+      <span class="glitch" data-text="Қайсар">Қайсар</span>
+    </h1>
+    <p class="final-subtitle">ты легенда BMX и король хорроров!</p>
+    <div class="final-emojis">
+      <span class="fe floating" style="animation-delay:0s">🚴</span>
+      <span class="fe floating" style="animation-delay:.3s">🔥</span>
+      <span class="fe floating" style="animation-delay:.6s">👑</span>
+      <span class="fe floating" style="animation-delay:.9s">🎮</span>
+      <span class="fe floating" style="animation-delay:1.2s">🎉</span>
+    </div>
+    <div class="hb-text" id="hb-text">
+      <span>H</span><span>a</span><span>p</span><span>p</span><span>y</span>
+      <span class="sp"> </span>
+      <span>B</span><span>i</span><span>r</span><span>t</span><span>h</span><span>d</span><span>a</span><span>y</span><span>!</span>
+    </div>
+    <div class="final-quote">"Расти большим, катайся дальше, бойся меньше!"</div>
+    <div class="age-display">
+      <span class="age-num">11</span>
+      <span class="age-label">ЛЕТ ЛЕГЕНДЕ</span>
+    </div>
+  </div>
+
+  <div class="laser-show">
+    <div class="laser la"></div>
+    <div class="laser lb"></div>
+    <div class="laser lc"></div>
+    <div class="laser ld"></div>
+  </div>
+</section>
+
+</div><!-- #app -->
+
+<!-- EASTER EGG: VHS TAPE -->
+<div id="vhs-tape" title="Нажми меня...">📼</div>
+
+<!-- SECRET MODAL -->
+<div id="secret-modal" class="hidden">
+  <div class="secret-box">
+    <div class="secret-title">🔓 СЕКРЕТ РАЗБЛОКИРОВАН!</div>
+    <div class="secret-body">Ты нашёл пасхалку, Қайсар! Ты настоящий исследователь! 🕵️‍♂️<br><br>🎁 <b>+500 очков</b> добавлены!</div>
+    <button id="close-secret">ОК!</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
